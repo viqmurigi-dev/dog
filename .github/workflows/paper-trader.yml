@@ -2,20 +2,23 @@ name: paper-trader
 
 on:
   schedule:
-    - cron: '5 * * * *'          # every hour at minute 5 (UTC). GitHub may delay it; the bot backfills.
-  workflow_dispatch:             # manual "Run workflow" button
+    - cron: '5 * * * *'
+  workflow_dispatch:
 
 permissions:
-  contents: write                # lets the job commit state/ back to the repo
+  contents: write
 
 concurrency:
-  group: paper-trader            # never two runs at once
+  group: paper-trader
   cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: paper-trader
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
