@@ -1,0 +1,62 @@
+{
+ "balance": 100.0,
+ "capital0": 100.0,
+ "daily": {},
+ "last_daily_day": 20804,
+ "last_ongoing_ts": 0,
+ "last_qual": {
+  "EDENUSDT": 1797591900000,
+  "EGLDUSDT": 1797577800000,
+  "FLOKIUSDT": 1797582000000,
+  "LISTAUSDT": 1797613500000,
+  "MMTUSDT": 1797622200000
+ },
+ "next_t": 1797622500000,
+ "open": [],
+ "outbox": [],
+ "regime": {
+  "20805": {
+   "breadth20": 43.87096774193548,
+   "btc_vs50": -0.2713794756868325,
+   "tot": 155
+  }
+ },
+ "runs": 1,
+ "seq": 0,
+ "stats": {
+  "by_rule": {
+   "A": {
+    "n": 0,
+    "pnl": 0.0
+   },
+   "B": {
+    "n": 0,
+    "pnl": 0.0
+   }
+  },
+  "fill": {
+   "entry": {
+    "gap": 0.0,
+    "gapc": 0.0,
+    "n": 0,
+    "nc": 0,
+    "slip": 0.0
+   },
+   "exit": {
+    "gap": 0.0,
+    "gapc": 0.0,
+    "n": 0,
+    "nc": 0,
+    "slip": 0.0
+   }
+  },
+  "liq": 0,
+  "n": 0,
+  "pnl": 0.0,
+  "real_pnl": 0.0,
+  "skip_cap": 0,
+  "skip_margin": 0,
+  "wins": 0
+ },
+ "version": 1
+}
