@@ -11,7 +11,7 @@
   "LISTAUSDT": 1797613500000,
   "MMTUSDT": 1797626700000
  },
- "next_t": 1797681000000,
+ "next_t": 1797699000000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -26,7 +26,7 @@
    "tot": 136
   }
  },
- "runs": 5,
+ "runs": 6,
  "seq": 0,
  "stats": {
   "by_rule": {
