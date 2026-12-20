@@ -9,9 +9,10 @@
   "EGLDUSDT": 1797577800000,
   "FLOKIUSDT": 1797582000000,
   "LISTAUSDT": 1797613500000,
-  "MMTUSDT": 1797626700000
+  "MMTUSDT": 1797626700000,
+  "RESOLVUSDT": 1797752700000
  },
- "next_t": 1797741600000,
+ "next_t": 1797763200000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -31,7 +32,7 @@
    "tot": 118
   }
  },
- "runs": 9,
+ "runs": 10,
  "seq": 0,
  "stats": {
   "by_rule": {
