@@ -12,7 +12,7 @@
   "MMTUSDT": 1797626700000,
   "RESOLVUSDT": 1797752700000
  },
- "next_t": 1797796500000,
+ "next_t": 1797808800000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -32,7 +32,7 @@
    "tot": 118
   }
  },
- "runs": 12,
+ "runs": 13,
  "seq": 0,
  "stats": {
   "by_rule": {
