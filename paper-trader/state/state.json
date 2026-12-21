@@ -2,7 +2,7 @@
  "balance": 100.0,
  "capital0": 100.0,
  "daily": {},
- "last_daily_day": 20806,
+ "last_daily_day": 20807,
  "last_ongoing_ts": 0,
  "last_qual": {
   "EDENUSDT": 1797591900000,
@@ -12,7 +12,7 @@
   "MMTUSDT": 1797626700000,
   "RESOLVUSDT": 1797752700000
  },
- "next_t": 1797808800000,
+ "next_t": 1797830100000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -30,9 +30,14 @@
    "breadth20": 63.559322033898304,
    "btc_vs50": -0.21922428482670275,
    "tot": 118
+  },
+  "20808": {
+   "breadth20": 56.30252100840336,
+   "btc_vs50": -0.22169508936324678,
+   "tot": 119
   }
  },
- "runs": 13,
+ "runs": 14,
  "seq": 0,
  "stats": {
   "by_rule": {
