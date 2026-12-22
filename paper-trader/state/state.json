@@ -8,10 +8,11 @@
   "BMTUSDT": 1797940500000,
   "HOMEUSDT": 1797909000000,
   "KATUSDT": 1797873900000,
-  "MIRAUSDT": 1797947100000,
+  "MEMEUSDT": 1797952500000,
+  "MIRAUSDT": 1797954600000,
   "RESOLVUSDT": 1797752700000
  },
- "next_t": 1797947400000,
+ "next_t": 1797966300000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -41,7 +42,7 @@
    "tot": 137
   }
  },
- "runs": 22,
+ "runs": 23,
  "seq": 0,
  "stats": {
   "by_rule": {
