@@ -5,12 +5,12 @@
  "last_daily_day": 20808,
  "last_ongoing_ts": 0,
  "last_qual": {
-  "BMTUSDT": 1797933900000,
+  "BMTUSDT": 1797938100000,
   "HOMEUSDT": 1797909000000,
   "KATUSDT": 1797873900000,
   "RESOLVUSDT": 1797752700000
  },
- "next_t": 1797934200000,
+ "next_t": 1797938400000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -40,7 +40,7 @@
    "tot": 137
   }
  },
- "runs": 20,
+ "runs": 21,
  "seq": 0,
  "stats": {
   "by_rule": {
