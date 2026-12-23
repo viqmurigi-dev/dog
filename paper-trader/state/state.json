@@ -1,20 +1,100 @@
 {
- "balance": 100.0,
+ "balance": 95.0,
  "capital0": 100.0,
- "daily": {},
+ "daily": {
+  "20808": {
+   "closed": 1,
+   "opened": 1,
+   "pnl": -5.0,
+   "wins": 0
+  },
+  "20809": {
+   "closed": 0,
+   "opened": 2,
+   "pnl": 0.0,
+   "wins": 0
+  },
+  "20810": {
+   "closed": 0,
+   "opened": 1,
+   "pnl": 0.0,
+   "wins": 0
+  }
+ },
  "last_daily_day": 20809,
- "last_ongoing_ts": 0,
+ "last_ongoing_ts": 1798021029442,
  "last_qual": {
   "BMTUSDT": 1797940500000,
+  "DIAUSDT": 1798020600000,
   "HOMEUSDT": 1797909000000,
-  "KATUSDT": 1797873900000,
   "MEMEUSDT": 1797952500000,
   "MIRAUSDT": 1797954600000,
-  "RESOLVUSDT": 1797752700000,
   "TOWNSUSDT": 1797993000000
  },
- "next_t": 1798009200000,
- "open": [],
+ "next_t": 1798020900000,
+ "open": [
+  {
+   "breadth20": 51.09489051094891,
+   "btc_vs50": -0.23655799759759966,
+   "due_ts": 1798029600000,
+   "entry_price": 0.03745,
+   "entry_ts": 1797943200000,
+   "hold": 288,
+   "id": 2,
+   "liq_price": 0.04974608333333333,
+   "margin": 4.75,
+   "move4h": 59.335038363171336,
+   "notional": 14.25,
+   "prior7d": -26.756166094286606,
+   "rule": "C",
+   "signal_price": 0.03738,
+   "sym": "MIRAUSDT",
+   "vol24_m": 5.116085923372068,
+   "vol_x": 239.6957622677649
+  },
+  {
+   "breadth20": 51.09489051094891,
+   "btc_vs50": -0.23655799759759966,
+   "due_ts": 1798064100000,
+   "entry_price": 0.000669,
+   "entry_ts": 1797977700000,
+   "hold": 288,
+   "id": 3,
+   "liq_price": 0.000888655,
+   "margin": 4.75,
+   "move4h": 25.468164794007507,
+   "notional": 14.25,
+   "prior7d": -23.823109843081312,
+   "rule": "C",
+   "signal_price": 0.00067,
+   "sym": "TOWNSUSDT",
+   "vol24_m": 5.245484032390004,
+   "vol_x": 862.8804000798941
+  },
+  {
+   "breadth20": 69.38775510204081,
+   "btc_vs50": -0.17792867895911924,
+   "due_ts": 1798097100000,
+   "entry_gap_pct": 26.138224697019325,
+   "entry_lag_min": 172.15736666666666,
+   "entry_obs": 0.2255,
+   "entry_price": 0.3053,
+   "entry_slip_pct": 0.13286093888396577,
+   "entry_ts": 1798010700000,
+   "hold": 288,
+   "id": 4,
+   "liq_price": 0.4055401666666667,
+   "margin": 4.75,
+   "move4h": 201.97823936696344,
+   "notional": 14.25,
+   "prior7d": 0.0,
+   "rule": "C",
+   "signal_price": 0.3053,
+   "sym": "DIAUSDT",
+   "vol24_m": 5.32343004984,
+   "vol_x": 1690.6729880161834
+  }
+ ],
  "outbox": [],
  "regime": {
   "20805": {
@@ -48,8 +128,8 @@
    "tot": 147
   }
  },
- "runs": 25,
- "seq": 0,
+ "runs": 26,
+ "seq": 4,
  "stats": {
   "by_rule": {
    "A": {
@@ -59,15 +139,23 @@
    "B": {
     "n": 0,
     "pnl": 0.0
+   },
+   "C": {
+    "n": 1,
+    "pnl": -5.0
+   },
+   "D": {
+    "n": 0,
+    "pnl": 0.0
    }
   },
   "fill": {
    "entry": {
-    "gap": 0.0,
+    "gap": 26.138224697019325,
     "gapc": 0.0,
-    "n": 0,
+    "n": 1,
     "nc": 0,
-    "slip": 0.0
+    "slip": 0.13286093888396577
    },
    "exit": {
     "gap": 0.0,
@@ -77,13 +165,19 @@
     "slip": 0.0
    }
   },
-  "liq": 0,
-  "n": 0,
-  "pnl": 0.0,
-  "real_pnl": 0.0,
+  "liq": 1,
+  "n": 1,
+  "pnl": -5.0,
+  "real_pnl": -5.0,
   "skip_cap": 0,
   "skip_margin": 0,
   "wins": 0
  },
+ "taken": [
+  "HOMEUSDT:1797847800000",
+  "MIRAUSDT:1797943200000",
+  "TOWNSUSDT:1797977700000",
+  "DIAUSDT:1798010700000"
+ ],
  "version": 1
 }

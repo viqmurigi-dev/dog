@@ -1,0 +1,2 @@
+id,sym,rule,entry_ts,exit_ts,reason,entry_price,exit_price,margin,notional,pnl,pnl_pct_margin,balance_after,real_pnl,entry_obs,exit_obs,entry_lag_min,exit_lag_min,entry_slip_pct,exit_slip_pct,entry_gap_pct,exit_gap_pct,btc_vs50,breadth20,prior7d,vol24_m,move4h,vol_x
+1,HOMEUSDT,C,1797847800000,1797852300000,liq,0.00436,0.005791533333333334,5.0,15.0,-5.0,-100.0,95.0,-5.0,,,,,,,,,-0.22169508936324678,56.30252100840336,-8.083832335329344,5.114051425670013,42.01954397394139,418.8776155262915
