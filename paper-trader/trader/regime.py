@@ -1,4 +1,4 @@
-"""Daily regime from COMPLETED days only (day D uses closes up to D-1) + the A/B rule decision."""
+"""Daily regime from COMPLETED days only (day D uses closes up to D-1) + the A/B/C/D rule decision."""
 from .config import *
 
 
@@ -27,12 +27,19 @@ def compute(day, btc, alts):
 
 
 def rule_for(sig, reg):
-    """-> 'A' / 'B' / None (same order and filters as select() in backtest_leverage.py)."""
+    """-> 'A' / 'B' / 'C' / 'D' / None (same order and filters as select() in backtest_leverage.py)."""
     b50, br = reg.get('btc_vs50'), reg.get('breadth20')
     if b50 is None:
         return None
-    if b50 < 0 and br is not None and br < BREADTH_MAX:
-        return 'A'
-    if b50 >= BULL_THR and sig['prior7d'] <= B_PRIOR7D_MAX and sig['vol24_m'] <= B_VOL24M_MAX:
-        return 'B'
-    return None
+    rule = None
+    if b50 < 0:
+        if br is not None and br < BREADTH_MAX:
+            rule = 'A'
+        elif br is not None and (sig.get('vol_x') or 0) >= C_VOLX_MIN:
+            rule = 'C'
+    elif b50 >= BULL_THR:
+        if sig['prior7d'] <= B_PRIOR7D_MAX and sig['vol24_m'] <= B_VOL24M_MAX:
+            rule = 'B'
+    elif sig['prior7d'] <= D_PRIOR7D_MAX and sig['vol24_m'] <= D_VOL24M_MAX and sig['move4h'] >= D_MOVE_MIN:
+        rule = 'D'
+    return rule if rule and rule in ENABLED_RULES else None

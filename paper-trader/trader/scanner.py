@@ -72,7 +72,9 @@ def scan(s, ts_from, ts_to, last_qual_ts=None):
         if max(abs(x) for x in ch) < MOVE_PCT or max(ch) < MOVE_PCT:
             continue
         vmax = None
-        for w, fl in zip(WINS, FLOORS):
+        for wi, (w, fl) in enumerate(zip(WINS, FLOORS)):
+            if wi not in VOL_WINDOWS:
+                continue
             cur = cs[t + 1] - cs[t + 1 - w]
             avg = (cs[t + 1 - w] - cs[t + 1 - w - LOOK * w]) / LOOK
             if cur >= fl and avg > 0:
@@ -84,7 +86,11 @@ def scan(s, ts_from, ts_to, last_qual_ts=None):
         if ts - last > DAY * CANDLE:
             if t >= i_from:
                 i0 = t - 47
+                vol_x = None
+                avg1h = (cs[t - 11] - cs[t - 251]) / 20
+                if avg1h > 0:
+                    vol_x = (cs[t + 1] - cs[t - 11]) / avg1h
                 out.append({'t': ts, 'price': price, 'vol24_m': vol24 / 1e6, 'ch': ch, 'vmax': vmax,
-                            'prior7d': (o[i0] / o[i0 - 2016] - 1) * 100})
+                            'prior7d': (o[i0] / o[i0 - 2016] - 1) * 100, 'move4h': (c[t] / o[i0] - 1) * 100, 'vol_x': vol_x})
         last = ts
     return out, (last if last > -10 ** 17 else None)

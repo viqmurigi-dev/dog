@@ -11,6 +11,7 @@ WARM = max(14 * DAY, LOOK * 48 + 48) + 49       # candles of history a coin need
 # scanner (up_only, sticky)
 MOVE_PCT = 10.0
 VOL_PCT = 1000.0
+VOL_WINDOWS = tuple(int(x) for x in os.environ.get('VOL_WINDOWS', '0,1,2,3').split(','))   # 0=5m 1=15m 2=1h 3=4h
 MAX_PRICE = 10.0
 MIN_VOL24 = 5_000_000
 
@@ -19,7 +20,14 @@ BREADTH_MAX = 40.0                   # rule A: BTC < 50d avg and breadth20 < 40
 BULL_THR = 0.10                      # rule B: BTC >= +10% over its 50d avg
 B_PRIOR7D_MAX = 11.1                 # rule B coin filters
 B_VOL24M_MAX = 12.0
-HOLD = {'A': 864, 'B': 288}          # candles: 72h / 24h, timer exit, no stop
+HOLD = {'A': 864, 'B': 288, 'C': 288, 'D': 864}   # candles: 72h / 24h / 24h / 72h, timer exit, no stop
+ENABLED_RULES = os.environ.get('ENABLED_RULES', 'ABCD').upper()
+# Rule C: BTC below its 50d average but breadth >= BREADTH_MAX -> only the strongest pumps (1h volume >= 40x normal), 24h
+C_VOLX_MIN = 40.0
+# Rule D: BTC between 0% and +BULL_THR above its 50d average -> quiet coins with a >=15% 4h move, 72h
+D_MOVE_MIN = 15.0
+D_PRIOR7D_MAX = 11.1
+D_VOL24M_MAX = 12.0
 
 # account (isolated margin)
 LEV = 3

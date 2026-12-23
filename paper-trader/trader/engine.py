@@ -1,6 +1,6 @@
 """One bot run = process every closed 5m candle since the last run (backfill), then report.
 Everything that decides trades uses candle data only, so a run after a long gap gives the same trades as hourly runs."""
-import heapq
+import heapq, os
 from datetime import datetime, timezone
 from .config import *
 from . import scanner, regime
@@ -96,13 +96,24 @@ def observe(client, sym, side, notional, model_px):
 # ------------------------------------------------------------------ main run
 def run(state, client, now_ms):
     C = CANDLE
+    state.setdefault('taken', [])                       # state files from before rules C/D
+    for k_ in 'ABCD':
+        state['stats']['by_rule'].setdefault(k_, {'n': 0, 'pnl': 0.0})
     latest = (now_ms // C) * C - C                      # open time of the last closed candle
     today = now_ms // DAYMS
     first_run = state['next_t'] is None
     if first_run:
         state['next_t'] = latest
         state['last_daily_day'] = today - 1
-    T_lo = max(state['next_t'], latest - MAX_BACKFILL_H * 3_600_000)
+    rewound = False
+    bf = os.environ.get('BACKFILL_FROM', '').strip()
+    if bf and not first_run:
+        ts_bf = int(datetime.strptime(bf, '%Y-%m-%d').replace(tzinfo=timezone.utc).timestamp() * 1000) // CANDLE * CANDLE
+        if ts_bf < state['next_t']:
+            state['next_t'] = ts_bf              # re-process from this date (positions already taken are skipped)
+            state['last_qual'] = {}              # sticky 24h memory must be rebuilt from the earlier candles
+            rewound = True
+    T_lo = state['next_t'] if rewound else max(state['next_t'], latest - MAX_BACKFILL_H * 3_600_000)
     T_hi = latest
     state['runs'] += 1
     out = {'trades': [], 'msgs': []}
@@ -177,13 +188,17 @@ def run(state, client, now_ms):
             d['pnl'] += pnl; d['closed'] += 1; d['wins'] += pnl > 0
             st = state['stats']
             st['n'] += 1; st['wins'] += pnl > 0; st['pnl'] += pnl; st['liq'] += reason == 'liq'
-            st['by_rule'][p['rule']]['n'] += 1; st['by_rule'][p['rule']]['pnl'] += pnl
+            br_ = st['by_rule'].setdefault(p['rule'], {'n': 0, 'pnl': 0.0})
+            br_['n'] += 1; br_['pnl'] += pnl
             p.update({'exit_ts': ex_ts, 'exit_price': ex_px, 'reason': reason, 'pnl': pnl,
                       'pnl_pct_margin': pnl / p['margin'] * 100, 'balance_after': state['balance']})
             closed_now.append(p)
             log.append(('close', p))
         else:                                                   # entry
             sg, sym = pl['sig'], pl['sym']
+            key = f"{sym}:{ts}"
+            if key in state['taken']:
+                continue
             reg = state['regime'].get(str(sg['t'] // DAYMS), {})
             rule = regime.rule_for(sg, reg)
             if rule is None:
@@ -200,11 +215,13 @@ def run(state, client, now_ms):
                 state['stats']['skip_margin'] += 1
                 continue
             state['seq'] += 1
+            state['taken'].append(key)
             E = s.o[e]
             p = {'id': state['seq'], 'sym': sym, 'rule': rule, 'entry_ts': ts, 'hold': HOLD[rule],
                  'due_ts': ts + HOLD[rule] * C, 'entry_price': E, 'margin': margin, 'notional': margin * LEV,
                  'liq_price': E * (1 + LIQ_THR), 'btc_vs50': reg.get('btc_vs50'), 'breadth20': reg.get('breadth20'),
-                 'prior7d': sg['prior7d'], 'vol24_m': sg['vol24_m'], 'signal_price': sg['price']}
+                 'prior7d': sg['prior7d'], 'vol24_m': sg['vol24_m'], 'move4h': sg['move4h'], 'vol_x': sg['vol_x'],
+                 'signal_price': sg['price']}
             state['open'].append(p)
             state['daily'].setdefault(str(ts // DAYMS), {'pnl': 0.0, 'closed': 0, 'wins': 0, 'opened': 0})['opened'] += 1
             entered_now.append(p)
@@ -231,8 +248,11 @@ def run(state, client, now_ms):
         out['trades'].append(p)
 
     # ---- messages
-    for kind, p in log:
-        out['msgs'].append(_msg_open(p, now_ms, state) if kind == 'open' else _msg_close(p, state))
+    if rewound:
+        out['msgs'].append(_msg_backfill(log, closed_now, state, T_lo, now_ms))
+    else:
+        for kind, p in log:
+            out['msgs'].append(_msg_open(p, now_ms, state) if kind == 'open' else _msg_close(p, state))
     if first_run:
         out['msgs'].insert(0, {'title': 'Paper trader started', 'tags': 'rocket', 'priority': 3,
                                'body': f"Capital {money(state['balance'])[1:]} | {LEV}x isolated | margin {STAKE_PCT*100:g}% of balance | "
@@ -242,11 +262,14 @@ def run(state, client, now_ms):
     if state['open'] and now_ms - state['last_ongoing_ts'] >= ONGOING_EVERY_H * 3_600_000 - 300_000:
         out['msgs'].append(_msg_ongoing(state, sers, now_ms))
         state['last_ongoing_ts'] = now_ms
+    state['taken'] = state['taken'][-3000:]
     state['outbox'] += out['msgs']
     return out
 
 
 def _observe(client, p, which, side, notional, model_px, ev_ts, now_ms, state):
+    if now_ms - ev_ts > 6 * 3_600_000:        # too old to say anything about fills (backfill replays)
+        return
     try:
         r = observe(client, p['sym'], side, notional, model_px)
     except Exception as e:
@@ -285,6 +308,22 @@ def _msg_close(p, state):
     b += f"Balance ${state['balance']:.2f}"
     return {'title': f"CLOSED {p['sym']} {money(p['pnl'])}", 'body': b, 'priority': 4 if win else 5,
             'tags': 'white_check_mark' if win else ('skull' if p['reason'] == 'liq' else 'x')}
+
+
+def _msg_backfill(log, closed_now, state, t_lo, now_ms):
+    opened = [p for k, p in log if k == 'open']
+    lines = []
+    for p in sorted(opened, key=lambda x: x['entry_ts']):
+        if 'pnl' in p:
+            lines.append(f"{fmt_ts(p['entry_ts'])} {p['sym']} {p['rule']} -> {p['reason']} {money(p['pnl'])}")
+        else:
+            lines.append(f"{fmt_ts(p['entry_ts'])} {p['sym']} {p['rule']} -> still open, due {fmt_ts(p['due_ts'])}")
+    wins = sum(1 for p in closed_now if p['pnl'] > 0)
+    body = (f"Replayed {fmt_ts(t_lo)} -> now: {len(opened)} trades taken, {len(closed_now)} closed ({wins} wins), "
+            f"{len(state['open'])} still open.\nBalance ${state['balance']:.2f}\n" + '\n'.join(lines[:25]))
+    if len(lines) > 25:
+        body += f"\n... and {len(lines) - 25} more (see state/trades.csv)"
+    return {'title': f"Backfill done: {len(opened)} trades, balance ${state['balance']:.2f}", 'body': body, 'tags': 'rewind', 'priority': 3}
 
 
 def _msg_ongoing(state, sers, now_ms):
@@ -328,8 +367,12 @@ def _daily_msgs(state, today, now_ms):
         if b50 is None:
             rtxt = 'regime n/a'
         else:
-            zone = ('Rule A active' if b50 < 0 and br is not None and br < BREADTH_MAX else
-                    'Rule B active' if b50 >= BULL_THR else 'no-trade zone')
+            if b50 < 0:
+                zone = 'Rule A active' if br is not None and br < BREADTH_MAX else 'Rule C only (strong pumps)'
+            else:
+                zone = 'Rule B active' if b50 >= BULL_THR else 'Rule D only (quiet coins, 4h move 15%+)'
+            if zone[5] not in ENABLED_RULES:
+                zone = 'no-trade zone'
             rtxt = f"BTC vs 50d {b50 * 100:+.1f}%, breadth {br:.0f}%" if br is not None else f"BTC vs 50d {b50 * 100:+.1f}%"
             rtxt += f" -> {zone}"
         st = state['stats']
