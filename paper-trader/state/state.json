@@ -22,7 +22,7 @@
   }
  },
  "last_daily_day": 20810,
- "last_ongoing_ts": 1798075224197,
+ "last_ongoing_ts": 1798095937115,
  "last_qual": {
   "BMTUSDT": 1797940500000,
   "DIAUSDT": 1798029300000,
@@ -33,7 +33,7 @@
   "PUMPUSDT": 1798055700000,
   "TOWNSUSDT": 1797993000000
  },
- "next_t": 1798075200000,
+ "next_t": 1798095900000,
  "open": [
   {
    "breadth20": 69.38775510204081,
@@ -97,7 +97,7 @@
    "tot": 128
   }
  },
- "runs": 30,
+ "runs": 31,
  "seq": 4,
  "stats": {
   "by_rule": {
