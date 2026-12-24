@@ -237,11 +237,18 @@ def run(state, client, now_ms):
     for p in closed_now:
         if p['reason'] == 'timer':
             _observe(client, p, 'exit', 'buy', p['notional'], p['exit_price'], p['exit_ts'], now_ms, state)
-        e_obs, x_obs = p.get('entry_obs'), p.get('exit_obs')
         if p['reason'] == 'liq':
             real = -p['margin']
         else:
-            ep, xp = e_obs or p['entry_price'], x_obs or p['exit_price']
+            # realistic = model prices + measured book slippage (spread + depth) + taker fees; price drift is NOT included
+            f_ = state['stats']['fill']
+            def slip(which):
+                v = p.get(f'{which}_slip_pct')
+                if v is None:
+                    v = f_[which]['slip'] / f_[which]['n'] if f_[which]['n'] else SIDE_BUDGET_PCT / 2
+                return v / 100
+            ep = p['entry_price'] * (1 - slip('entry'))          # short entry sells into the bids
+            xp = p['exit_price'] * (1 + slip('exit'))            # cover buys from the asks
             real = max(-p['margin'], p['notional'] * ((ep - xp) / ep - 2 * FEE_SIDE))
         p['real_pnl'] = real
         state['stats']['real_pnl'] += real
@@ -303,8 +310,8 @@ def _msg_close(p, state):
     b = (f"Rule {p['rule']} | {p['reason'].upper()} | held {fmt_dur(p['exit_ts'] - p['entry_ts'])}\n"
          f"Entry {p['entry_price']:.6g} -> exit {p['exit_price']:.6g}\n"
          f"Final PnL {money(p['pnl'])} ({p['pnl_pct_margin']:+.1f}% of margin)\n")
-    if 'real_pnl' in p and p['reason'] == 'timer' and p.get('exit_obs'):
-        b += f"Realistic (book fills + fees) {money(p['real_pnl'])}\n"
+    if 'real_pnl' in p and p['reason'] == 'timer':
+        b += f"After measured slippage + fees {money(p['real_pnl'])}\n"
     b += f"Balance ${state['balance']:.2f}"
     return {'title': f"CLOSED {p['sym']} {money(p['pnl'])}", 'body': b, 'priority': 4 if win else 5,
             'tags': 'white_check_mark' if win else ('skull' if p['reason'] == 'liq' else 'x')}
