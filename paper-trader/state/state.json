@@ -37,9 +37,10 @@
   "MEMEUSDT": 1797952500000,
   "MIRAUSDT": 1797954600000,
   "PUMPUSDT": 1798055700000,
-  "TOWNSUSDT": 1797993000000
+  "TOWNSUSDT": 1797993000000,
+  "ZILUSDT": 1798115400000
  },
- "next_t": 1798101600000,
+ "next_t": 1798115700000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -79,7 +80,7 @@
    "tot": 128
   }
  },
- "runs": 32,
+ "runs": 33,
  "seq": 4,
  "stats": {
   "by_rule": {
