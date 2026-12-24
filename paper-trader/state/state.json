@@ -38,9 +38,9 @@
   "MIRAUSDT": 1797954600000,
   "PUMPUSDT": 1798055700000,
   "TOWNSUSDT": 1797993000000,
-  "ZILUSDT": 1798115400000
+  "ZILUSDT": 1798117800000
  },
- "next_t": 1798115700000,
+ "next_t": 1798118100000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -80,7 +80,7 @@
    "tot": 128
   }
  },
- "runs": 33,
+ "runs": 34,
  "seq": 4,
  "stats": {
   "by_rule": {
