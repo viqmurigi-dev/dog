@@ -34,7 +34,7 @@
   }
  },
  "last_daily_day": 20813,
- "last_ongoing_ts": 1798381457363,
+ "last_ongoing_ts": 1798400192276,
  "last_qual": {
   "ATUSDT": 1798219500000,
   "BIGTIMEUSDT": 1798350300000,
@@ -42,11 +42,12 @@
   "CATIUSDT": 1798227300000,
   "DYMUSDT": 1798370100000,
   "GALAUSDT": 1798149600000,
+  "HOMEUSDT": 1798398300000,
   "IDUSDT": 1798297500000,
   "MEUSDT": 1798275000000,
   "SUPERUSDT": 1798191900000
  },
- "next_t": 1798381200000,
+ "next_t": 1798400100000,
  "open": [
   {
    "breadth20": 72.64150943396227,
@@ -125,7 +126,7 @@
    "tot": 106
   }
  },
- "runs": 47,
+ "runs": 48,
  "seq": 5,
  "stats": {
   "by_rule": {
