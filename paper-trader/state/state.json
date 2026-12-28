@@ -43,15 +43,15 @@
  "last_ongoing_ts": 1798414913207,
  "last_qual": {
   "ATUSDT": 1798219500000,
+  "BANKUSDT": 1798468500000,
   "BIGTIMEUSDT": 1798350300000,
   "CATIUSDT": 1798227300000,
   "DYMUSDT": 1798370100000,
-  "HOMEUSDT": 1798398300000,
+  "HOMEUSDT": 1798456800000,
   "IDUSDT": 1798297500000,
-  "MEUSDT": 1798275000000,
-  "SUPERUSDT": 1798191900000
+  "MEUSDT": 1798275000000
  },
- "next_t": 1798437300000,
+ "next_t": 1798474500000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -111,7 +111,7 @@
    "tot": 103
   }
  },
- "runs": 50,
+ "runs": 51,
  "seq": 5,
  "stats": {
   "by_rule": {
