@@ -42,15 +42,15 @@
  "last_daily_day": 20815,
  "last_ongoing_ts": 1798414913207,
  "last_qual": {
+  "BANANAUSDT": 1798550100000,
   "BANKUSDT": 1798468500000,
   "BIGTIMEUSDT": 1798350300000,
   "DYMUSDT": 1798370100000,
+  "EDENUSDT": 1798534200000,
   "FRAXUSDT": 1798488000000,
-  "HOMEUSDT": 1798489800000,
-  "IDUSDT": 1798297500000,
-  "MEUSDT": 1798275000000
+  "HOMEUSDT": 1798553700000
  },
- "next_t": 1798531500000,
+ "next_t": 1798563900000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -115,7 +115,7 @@
    "tot": 129
   }
  },
- "runs": 53,
+ "runs": 54,
  "seq": 5,
  "stats": {
   "by_rule": {
