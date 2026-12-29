@@ -45,12 +45,13 @@
   "BANANAUSDT": 1798550100000,
   "BANKUSDT": 1798468500000,
   "BIGTIMEUSDT": 1798350300000,
+  "CETUSUSDT": 1798573800000,
   "DYMUSDT": 1798370100000,
   "EDENUSDT": 1798534200000,
   "FRAXUSDT": 1798488000000,
   "HOMEUSDT": 1798553700000
  },
- "next_t": 1798563900000,
+ "next_t": 1798586700000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -115,7 +116,7 @@
    "tot": 129
   }
  },
- "runs": 54,
+ "runs": 55,
  "seq": 5,
  "stats": {
   "by_rule": {
