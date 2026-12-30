@@ -46,13 +46,14 @@
   }
  },
  "last_daily_day": 20816,
- "last_ongoing_ts": 1798638645939,
+ "last_ongoing_ts": 1798663220075,
  "last_qual": {
   "BANANAUSDT": 1798619400000,
   "BANKUSDT": 1798468500000,
   "CETUSUSDT": 1798573800000,
   "COWUSDT": 1798638600000,
   "EDENUSDT": 1798534200000,
+  "ENJUSDT": 1798662900000,
   "FRAXUSDT": 1798488000000,
   "HOMEUSDT": 1798553700000,
   "REDUSDT": 1798638000000,
@@ -60,7 +61,7 @@
   "YBUSDT": 1798621500000,
   "ZAMAUSDT": 1798630500000
  },
- "next_t": 1798639200000,
+ "next_t": 1798663200000,
  "open": [
   {
    "breadth20": 46.15384615384615,
@@ -154,7 +155,7 @@
    "tot": 130
   }
  },
- "runs": 58,
+ "runs": 59,
  "seq": 6,
  "stats": {
   "by_rule": {
