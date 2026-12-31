@@ -1,5 +1,5 @@
 {
- "balance": 107.91072135479706,
+ "balance": 109.22102458205701,
  "capital0": 100.0,
  "daily": {
   "20808": {
@@ -43,54 +43,43 @@
    "opened": 1,
    "pnl": 0.0,
    "wins": 0
+  },
+  "20818": {
+   "closed": 1,
+   "opened": 0,
+   "pnl": 1.3103032272599529,
+   "wins": 1
   }
  },
  "last_daily_day": 20817,
  "last_ongoing_ts": 1798708488290,
  "last_qual": {
   "BANANAUSDT": 1798619400000,
-  "BANKUSDT": 1798468500000,
   "CETUSUSDT": 1798573800000,
   "CKBUSDT": 1798692900000,
-  "COWUSDT": 1798638600000,
+  "COWUSDT": 1798710600000,
   "EDENUSDT": 1798534200000,
   "ENJUSDT": 1798674300000,
   "FRAXUSDT": 1798488000000,
   "HOMEUSDT": 1798553700000,
-  "MINAUSDT": 1798707900000,
-  "PROVEUSDT": 1798691400000,
+  "MINAUSDT": 1798713900000,
+  "PROVEUSDT": 1798718700000,
   "REDUSDT": 1798638000000,
   "SUPERUSDT": 1798633800000,
+  "TURBOUSDT": 1798716300000,
   "YBUSDT": 1798621500000,
   "ZAMAUSDT": 1798630500000
  },
- "next_t": 1798708200000,
- "open": [
+ "next_t": 1798739100000,
+ "open": [],
+ "outbox": [
   {
-   "breadth20": 46.15384615384615,
-   "btc_vs50": -0.11868149226074065,
-   "due_ts": 1798723500000,
-   "entry_gap_pct": 9.29765886287625,
-   "entry_lag_min": 25.76565,
-   "entry_obs": 0.1356,
-   "entry_price": 0.1495,
-   "entry_slip_pct": 0.07369196757552615,
-   "entry_ts": 1798637100000,
-   "hold": 288,
-   "id": 6,
-   "liq_price": 0.19858583333333332,
-   "margin": 5.395536067739854,
-   "move4h": 23.880597014925375,
-   "notional": 16.18660820321956,
-   "prior7d": 18.934911242603537,
-   "rule": "C",
-   "signal_price": 0.1494,
-   "sym": "COWUSDT",
-   "vol24_m": 5.012034369579998,
-   "vol_x": 148.22050946365806
+   "body": "Rule C | TIMER | held 24h 00m\nEntry 0.1495 -> exit 0.1368\nFinal PnL +$1.31 (+24.3% of margin)\nAfter measured slippage + fees +$1.34\nBalance $109.22",
+   "priority": 4,
+   "tags": "white_check_mark",
+   "title": "CLOSED COWUSDT +$1.31"
   }
  ],
- "outbox": [],
  "regime": {
   "20805": {
    "breadth20": 43.87096774193548,
@@ -163,7 +152,7 @@
    "tot": 152
   }
  },
- "runs": 61,
+ "runs": 62,
  "seq": 6,
  "stats": {
   "by_rule": {
@@ -176,8 +165,8 @@
     "pnl": 0.0
    },
    "C": {
-    "n": 5,
-    "pnl": 7.910721354797076
+    "n": 6,
+    "pnl": 9.221024582057028
    },
    "D": {
     "n": 0,
@@ -193,20 +182,20 @@
     "slip": 0.3857643759935348
    },
    "exit": {
-    "gap": -9.83545766318496,
+    "gap": -11.73604245850659,
     "gapc": 0.0,
-    "n": 4,
+    "n": 5,
     "nc": 0,
-    "slip": 0.4610204531417101
+    "slip": 0.5355916686525354
    }
   },
   "liq": 1,
-  "n": 5,
-  "pnl": 7.910721354797076,
-  "real_pnl": 9.185978254796217,
+  "n": 6,
+  "pnl": 9.221024582057028,
+  "real_pnl": 10.524483684570102,
   "skip_cap": 0,
   "skip_margin": 0,
-  "wins": 3
+  "wins": 4
  },
  "taken": [
   "HOMEUSDT:1797847800000",
