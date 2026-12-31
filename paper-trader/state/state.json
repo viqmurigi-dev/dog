@@ -54,13 +54,13 @@
  "last_daily_day": 20817,
  "last_ongoing_ts": 1798708488290,
  "last_qual": {
-  "BANANAUSDT": 1798619400000,
+  "BANANAUSDT": 1798753500000,
+  "C98USDT": 1798759200000,
   "CETUSUSDT": 1798573800000,
   "CKBUSDT": 1798692900000,
   "COWUSDT": 1798710600000,
   "EDENUSDT": 1798534200000,
   "ENJUSDT": 1798674300000,
-  "FRAXUSDT": 1798488000000,
   "HOMEUSDT": 1798553700000,
   "MINAUSDT": 1798713900000,
   "PROVEUSDT": 1798718700000,
@@ -70,16 +70,9 @@
   "YBUSDT": 1798621500000,
   "ZAMAUSDT": 1798630500000
  },
- "next_t": 1798739100000,
+ "next_t": 1798759500000,
  "open": [],
- "outbox": [
-  {
-   "body": "Rule C | TIMER | held 24h 00m\nEntry 0.1495 -> exit 0.1368\nFinal PnL +$1.31 (+24.3% of margin)\nAfter measured slippage + fees +$1.34\nBalance $109.22",
-   "priority": 4,
-   "tags": "white_check_mark",
-   "title": "CLOSED COWUSDT +$1.31"
-  }
- ],
+ "outbox": [],
  "regime": {
   "20805": {
    "breadth20": 43.87096774193548,
@@ -152,7 +145,7 @@
    "tot": 152
   }
  },
- "runs": 62,
+ "runs": 63,
  "seq": 6,
  "stats": {
   "by_rule": {
