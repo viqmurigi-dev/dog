@@ -55,11 +55,11 @@
  "last_ongoing_ts": 1798708488290,
  "last_qual": {
   "BANANAUSDT": 1798753500000,
+  "BICOUSDT": 1798810200000,
   "C98USDT": 1798775100000,
   "CETUSUSDT": 1798573800000,
   "CKBUSDT": 1798692900000,
   "COWUSDT": 1798710600000,
-  "EDENUSDT": 1798534200000,
   "ENJUSDT": 1798674300000,
   "HOMEUSDT": 1798771200000,
   "MINAUSDT": 1798713900000,
@@ -70,7 +70,7 @@
   "YBUSDT": 1798621500000,
   "ZAMAUSDT": 1798630500000
  },
- "next_t": 1798785000000,
+ "next_t": 1798818000000,
  "open": [],
  "outbox": [],
  "regime": {
@@ -150,7 +150,7 @@
    "tot": 156
   }
  },
- "runs": 64,
+ "runs": 65,
  "seq": 6,
  "stats": {
   "by_rule": {
